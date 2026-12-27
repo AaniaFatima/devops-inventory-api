@@ -12,7 +12,7 @@ test("Valid stock calculation returns remaining stock", async () => {
         });
 
     assert.equal(response.status, 200);
-    assert.equal(response.body.remaining, 999);
+    assert.equal(response.body.remaining, 70);
 });
 
 test("Invalid stock calculation returns HTTP 400", async () => {
