@@ -49,9 +49,9 @@ pipeline {
                     -p 3000:3000 \
                     inventory-api:${BUILD_NUMBER}
 
-                    curl --fail --retry 10 \
-                    --retry-connrefused --retry-delay 2 \
-                    http://localhost:3000/health
+                    sleep 5
+
+                    curl --fail --retry 10 --retry-all-errors --retry-delay 2 --max-time 10 http://127.0.0.1:3000/health
                 '''
             }
         }
