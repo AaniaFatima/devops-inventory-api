@@ -1,17 +1,16 @@
 const express = require("express");
+const client = require("prom-client");
 
 const app = express();
 
 app.use(express.json());
 
-// Health endpoint
+client.collectDefaultMetrics();
+
 app.get("/health", (req, res) => {
-    res.status(200).json({
-        status: "running"
-    });
+    res.status(200).json({ status: "running" });
 });
 
-// Stock calculation endpoint
 app.post("/stock", (req, res) => {
     const { quantity, sold } = req.body ?? {};
 
@@ -30,6 +29,11 @@ app.post("/stock", (req, res) => {
     res.status(200).json({
         remaining: quantity - sold
     });
+});
+
+app.get("/metrics", async (req, res) => {
+    res.set("Content-Type", client.register.contentType);
+    res.end(await client.register.metrics());
 });
 
 module.exports = app;
